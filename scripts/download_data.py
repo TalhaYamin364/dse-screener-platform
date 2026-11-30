@@ -17,6 +17,8 @@ def get_file_info(source):
     response = requests.get(source["listing_url"], timeout=30)
     response.raise_for_status()
     items = response.json()
+    if not isinstance(items, list):
+        raise ValueError("unexpected listing for " + source["name"] + ": " + str(items))
     download_url = None
     expected_size = None
     for item in items:
