@@ -15,6 +15,7 @@ SOURCES = [
 
 def get_file_info(source):
     response = requests.get(source["listing_url"], timeout=30)
+    response.raise_for_status()
     items = response.json()
     download_url = None
     expected_size = None
@@ -35,10 +36,11 @@ def download_source(source):
     else:
         print(source["name"], "downloading...")
         file_response = requests.get(download_url, timeout=60)
+        file_response.raise_for_status()
+        if len(file_response.content) != expected_size:
+            raise ValueError("downloaded file has the wrong size: " + source["filename"])
         DATA_DIR.mkdir(parents=True, exist_ok=True)
         path.write_bytes(file_response.content)
-        if path.stat().st_size != expected_size:
-            raise ValueError("downloaded file has the wrong size: " + source["filename"])
         print(source["name"], "saved", path.stat().st_size, "bytes")
 
 
