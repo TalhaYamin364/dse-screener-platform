@@ -36,7 +36,11 @@ def get_file_info(source):
     if not response.ok: 
         log_odd_response("listing request failed", response)
     response.raise_for_status()
-    items = response.json()
+    try:
+        items = response.json()
+    except requests.exceptions.JSONDecodeError:
+        log_odd_response("listing is not JSON", response)
+        raise ValueError("unexpected listing for " + source["name"])
     if not isinstance(items, list):
         log_odd_response("listing is not a list", response)
         raise ValueError("unexpected listing for " + source["name"] + ": " + str(items))
@@ -62,6 +66,8 @@ def download_source(source):
     else:
         print(source["name"], "downloading...")
         file_response = requests.get(download_url, timeout=60)
+        if not file_response.ok:
+            log_odd_response("file request failed", file_response)
         file_response.raise_for_status()
         downloaded_size = len(file_response.content)
         if downloaded_size != expected_size:
