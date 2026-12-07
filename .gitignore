@@ -17,3 +17,6 @@ __pycache__/
 .vscode/
 # Large raw datasets
 data/
+
+# scratch folder
+scratch/
