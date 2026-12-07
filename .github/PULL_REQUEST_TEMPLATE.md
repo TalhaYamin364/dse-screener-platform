@@ -15,4 +15,5 @@
 - [ ] This PR does one thing (no unrelated changes)
 - [ ] I can explain every line in it
 - [ ] README updated if run commands or setup changed
+- [ ] For data changes: I answered what happens if it runs twice, the data arrives late, a field is renamed, a backfill fails halfway, duplicates arrive, or the table grows 100 times
 - [ ] No leftover debug prints or commented-out code
